@@ -1,0 +1,640 @@
+
+/* =================================
+   BLOODORA AI - MAIN THEME
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fffafa;
+    color: #292929;
+    min-height: 100vh;
+}
+
+/* =================================
+   WELCOME SECTION
+================================= */
+
+.welcome {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.brand-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.welcome h1 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #991b1b;
+    margin-bottom: 12px;
+}
+
+.welcome h1 span {
+    color: #ef4444;
+}
+
+.welcome p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.welcome .welcome-subtitle {
+    margin-top: 5px;
+}
+
+.instruction {
+    margin-top: 25px;
+    color: #dc2626 !important;
+    font-weight: 600;
+}
+
+/* =================================
+   FLOATING AI BUTTON
+================================= */
+
+.robot-button {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    width: 68px;
+    height: 68px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(145deg, #ef4444, #991b1b);
+    color: white;
+
+    border: 3px solid white;
+    border-radius: 50%;
+
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+
+    z-index: 9999;
+
+    box-shadow: 0 5px 25px rgba(185, 28, 28, 0.35);
+
+    animation: floatBot 2.5s ease-in-out infinite;
+    transition: box-shadow 0.3s ease;
+}
+
+.robot-button svg {
+    width: 34px;
+    height: 34px;
+    z-index: 2;
+}
+
+.robot-button:hover {
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.65);
+}
+
+.robot-button:focus-visible {
+    outline: 3px solid #7f1d1d;
+    outline-offset: 5px;
+}
+
+.ai-label {
+    position: absolute;
+    right: -5px;
+    bottom: -4px;
+
+    background: white;
+    color: #b91c1c;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    padding: 4px 7px;
+    border-radius: 12px;
+
+    z-index: 3;
+}
+
+.robot-pulse {
+    position: absolute;
+    inset: -5px;
+    border: 2px solid #ef4444;
+    border-radius: 50%;
+
+    animation: pulseBot 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes floatBot {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes pulseBot {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+/* =================================
+   CHAT WIDGET
+================================= */
+
+.chat-widget {
+    position: fixed;
+    right: 25px;
+    bottom: 110px;
+
+    width: 370px;
+    max-width: calc(100vw - 30px);
+    height: 510px;
+    max-height: calc(100vh - 140px);
+
+    background: #ffffff;
+
+    border: 1px solid #fee2e2;
+    border-radius: 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    box-shadow: 0 10px 45px rgba(127, 29, 29, 0.16);
+
+    z-index: 9998;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(20px) scale(0.96);
+
+    transition: all 0.3s ease;
+}
+
+.chat-widget.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+}
+
+/* =================================
+   CHAT HEADER
+================================= */
+
+.chat-header {
+    min-height: 75px;
+    padding: 14px 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: linear-gradient(135deg, #b91c1c, #ef4444);
+    color: white;
+}
+
+.bot-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bot-avatar {
+    width: 43px;
+    height: 43px;
+
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+}
+
+.bot-avatar svg {
+    width: 25px;
+    height: 25px;
+}
+
+.bot-details h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.bot-details small {
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+
+    background: #86efac;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.chat-header button {
+    background: transparent;
+    color: white;
+    border: none;
+
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* =================================
+   CHAT MESSAGES
+================================= */
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+
+    padding: 17px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #fffafa;
+    scroll-behavior: smooth;
+}
+
+.message {
+    max-width: 90%;
+    padding: 12px 14px;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    border-radius: 13px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.message.bot {
+    align-self: flex-start;
+
+    background: #fee2e2;
+    color: #7f1d1d;
+
+    border-bottom-left-radius: 3px;
+}
+
+.message.user {
+    align-self: flex-end;
+
+    background: #b91c1c;
+    color: white;
+
+    border-bottom-right-radius: 3px;
+}
+
+/* =================================
+   MARKDOWN HEADINGS
+================================= */
+
+.message.bot h1,
+.message.bot h2,
+.message.bot h3,
+.message.bot h4 {
+    color: #991b1b;
+    margin: 12px 0 8px;
+    line-height: 1.4;
+}
+
+.message.bot h1 {
+    font-size: 19px;
+}
+
+.message.bot h2 {
+    font-size: 17px;
+}
+
+.message.bot h3,
+.message.bot h4 {
+    font-size: 15px;
+}
+
+/* =================================
+   MARKDOWN PARAGRAPHS
+================================= */
+
+.message.bot p {
+    margin-bottom: 9px;
+}
+
+.message.bot p:last-child {
+    margin-bottom: 0;
+}
+
+.message.bot strong {
+    color: #991b1b;
+    font-weight: 700;
+}
+
+.message.bot em {
+    font-style: italic;
+}
+
+/* =================================
+   MARKDOWN LISTS
+================================= */
+
+.message.bot ul,
+.message.bot ol {
+    padding-left: 22px;
+    margin: 8px 0 12px;
+}
+
+.message.bot li {
+    margin-bottom: 5px;
+    padding-left: 2px;
+}
+
+/* =================================
+   MARKDOWN TABLES
+================================= */
+
+.message.bot table {
+    width: 100%;
+    border-collapse: collapse;
+
+    margin: 12px 0;
+
+    font-size: 12px;
+
+    display: block;
+    overflow-x: auto;
+
+    white-space: normal;
+}
+
+.message.bot th {
+    background: #991b1b;
+    color: white;
+
+    padding: 9px;
+
+    text-align: left;
+    border: 1px solid #991b1b;
+}
+
+.message.bot td {
+    padding: 9px;
+
+    border: 1px solid #fecaca;
+
+    vertical-align: top;
+    color: #7f1d1d;
+}
+
+.message.bot tr:nth-child(even) {
+    background: #fff1f2;
+}
+
+/* =================================
+   MARKDOWN LINKS
+================================= */
+
+.message.bot a {
+    color: #dc2626;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.message.bot a:hover {
+    color: #991b1b;
+}
+
+/* =================================
+   MARKDOWN CODE
+================================= */
+
+.message.bot code {
+    background: #fee2e2;
+    color: #991b1b;
+
+    padding: 3px 5px;
+    border-radius: 4px;
+
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.message.bot pre {
+    background: #450a0a;
+    color: white;
+
+    padding: 12px;
+    border-radius: 8px;
+
+    overflow-x: auto;
+    margin: 10px 0;
+
+    max-width: 100%;
+}
+
+.message.bot pre code {
+    background: transparent;
+    color: white;
+
+    padding: 0;
+    white-space: pre;
+}
+
+/* =================================
+   MARKDOWN BLOCKQUOTES
+================================= */
+
+.message.bot blockquote {
+    border-left: 3px solid #dc2626;
+
+    padding-left: 10px;
+    margin: 10px 0;
+
+    color: #7f1d1d;
+}
+
+/* =================================
+   MARKDOWN DIVIDERS
+================================= */
+
+.message.bot hr {
+    border: none;
+    border-top: 1px solid #fecaca;
+    margin: 12px 0;
+}
+
+/* =================================
+   CHAT INPUT
+================================= */
+
+.chat-input {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 13px;
+
+    border-top: 1px solid #fee2e2;
+    background: white;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 25px;
+
+    outline: none;
+    font-size: 13px;
+}
+
+.chat-input input:focus {
+    border-color: #ef4444;
+}
+
+.chat-input button {
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #dc2626;
+    color: white;
+
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.chat-input button:hover {
+    background: #991b1b;
+}
+
+.chat-input button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =================================
+   CHAT FOOTER
+================================= */
+
+.chat-footer {
+    text-align: center;
+    padding: 8px;
+
+    font-size: 10px;
+    color: #999;
+
+    background: white;
+}
+
+/* =================================
+   ERROR MESSAGE
+================================= */
+
+.message.error {
+    background: #fff1f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+
+    .chat-widget {
+        right: 12px;
+        bottom: 95px;
+
+        width: calc(100vw - 24px);
+        height: 70vh;
+        max-height: 550px;
+    }
+
+    .robot-button {
+        right: 18px;
+        bottom: 18px;
+
+        width: 62px;
+        height: 62px;
+    }
+
+    .welcome h1 {
+        font-size: 34px;
+    }
+
+    .message {
+        max-width: 95%;
+    }
+}
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .robot-button,
+    .robot-pulse {
+        animation: none;
+    }
+
+    .chat-widget {
+        transition: none;
+    }
+
+    .chat-messages {
+        scroll-behavior: auto;
+    }
+}

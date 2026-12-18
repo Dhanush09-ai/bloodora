@@ -1,0 +1,108 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodOra AI Assistant</title>
+    <link rel="stylesheet" href="robot.css">
+</head>
+<body>
+
+    <div class="welcome">
+        <div class="brand-icon">♥</div>
+        <h1>BloodOra <span>AI</span></h1>
+        <p>Your intelligent blood donation companion.</p>
+        <p class="welcome-subtitle">
+            Here to help you connect, donate and save lives.
+        </p>
+        <p class="instruction">Tap the assistant in the corner to chat.</p>
+    </div>
+
+    <!-- Chat Window -->
+    <div class="chat-widget" id="chatWidget">
+
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="bot-profile">
+
+                <div class="bot-avatar">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 2.5S5 11 5 15a7 7 0 0 0 14 0c0-4-7-12.5-7-12.5Z"/>
+                        <path d="M9 16a3 3 0 0 0 3 3"/>
+                    </svg>
+                </div>
+
+                <div class="bot-details">
+                    <h3>BloodOra AI</h3>
+                  
+                </div>
+            </div>
+
+            <button id="closeChat" aria-label="Close chat">×</button>
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                Hello! Welcome to BloodOra. ❤️
+                <br><br>
+                I'm your AI assistant. I can help you find nearby
+                hospitals, understand donor registration and
+                navigate blood donation services.
+                <br><br>
+                How can I help you today?
+            </div>
+        </div>
+
+        <!-- Input -->
+        <form id="chatForm" class="chat-input">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask BloodOra AI..."
+                maxlength="2000"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="sendButton"
+                    aria-label="Send message">
+                ➤
+            </button>
+        </form>
+
+        <div class="chat-footer">
+            Powered by BloodOra 
+        </div>
+
+    </div>
+
+    <!-- Floating AI Button -->
+    <button id="robotButton"
+            class="robot-button"
+            aria-label="Open BloodOra AI assistant"
+            aria-expanded="false"
+            type="button">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M12 2.5S5 11 5 15a7 7 0 0 0 14 0c0-4-7-12.5-7-12.5Z"/>
+            <path d="M9 16a3 3 0 0 0 3 3"/>
+        </svg>
+
+        <span class="robot-pulse"></span>
+        <span class="ai-label">AI</span>
+    </button>
+
+   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+<script src="robot.js"></script>
+
+</body>
+</html>
